@@ -5,11 +5,11 @@ tags:
   - MAG
   - CAMI2
   - 벤치마크
-  - 비닝
+  - binning
   - 드라이랩
 created: 2026-03-14
 status: planning
-related-project: "[[03_Projects/Evo2-mmlong2-MAG-enhancement]]"
+related-project: "[[Evo2-mmlong2-MAG-enhancement]]"
 ---
 
 # Step 1. CAMI2 벤치마크 — Evo 2 × mmlong2 방법론 검증
@@ -735,8 +735,8 @@ amber.py -g ./cami2_data/ground_truth/genome_binning.tsv \
 
 ## 관련 노트
 
-- [[03_Projects/Evo2-mmlong2-MAG-enhancement]] — 전체 프로젝트 관리
+- [[Evo2-mmlong2-MAG-enhancement]] — 전체 프로젝트 관리
 - [[04_References/Notes/Methods-Genomics/Evo2/mmlong2-MAG-recovery-workflow]] — mmlong2 파이프라인 상세
-- [[04_References/Notes/Methods-Genomics/Evo2-DNA-foundation-model]] — Evo 2 모델 스펙
+- [[Evo2-DNA-foundation-model]] — Evo 2 모델 스펙
 - [[04_References/Notes/Methods-Genomics/Evo2/Evo2-mmlong2-프로젝트-쉬운설명]] — 용어 설명
 - [[00_Inbox/Evo 2/Evo2-mmlong2-MAG강화-메모]] — 원본 아이디어 메모

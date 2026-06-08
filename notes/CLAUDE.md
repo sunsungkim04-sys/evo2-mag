@@ -25,22 +25,11 @@ SSH 단축: `ssh lab101` (Mac ~/.ssh/config 등록됨)
 - **Phase 5** ✅ Bakta 기능 주석 완료 (Functional ratio 50.8%)
 
 ### 진행 중 / 다음 단계
-- **Phase 3c-v2** 🔄 키메라 탐지 개선 — **스크립트 작성 완료, PC101 실행 대기**
-  - 현재 문제: any-flag 방식 Precision 24.4% (131개 bin 전부 flagged)
-  - 2개 방향 **병렬 실행** (입력 파일이 달라서 독립적):
-  - **방향 1: Junction 탐지** (`scripts/chimera_junction.py`)
-    - 입력: `perplexity_windows.tsv` (195,266 windows)
-    - 방법: 인접 window 간 |perplexity delta| (1차 미분) 최댓값으로 step-change 탐지
-    - 진짜 키메라 = genome A→B 경계에서 급격한 불연속. 단순히 "높다"가 아님
-    - every-other window 비중첩화 → bin별 max/mean/p90_junction → threshold sweep
-  - **방향 2: Bin 간 embedding 거리** (`scripts/chimera_embedding_dist.py`)
-    - 입력: `contig_embeddings.npz` (42320×4096d) + baseline bin FASTAs (131 bins)
-    - 방법: 각 bin의 centroid 계산 → contig별 cosine distance 비교
-    - outlier_score = d_own / d_nearest_other (>1.0 = 다른 bin에 더 가까움)
-    - Method A/B/C + threshold sweep
-  - [ ] 방향 3: 청크 간 일관성 → RunPod 재실행 필요 (~$46), 보류
-  - **실행 명령**: `nohup python ~/evo2-mag/scripts/chimera_junction.py > ~/chimera_junction.log 2>&1 &` / `nohup python ~/evo2-mag/scripts/chimera_embedding_dist.py > ~/chimera_embedding.log 2>&1 &`
-  - 목표: Precision >0.5, F1 >0.55
+- **Phase 3c-v2** ✅ 키메라 탐지 개선 완료 (3/23)
+  - **Best: Embedding Method C** — F1 0.4865 (+24%), FP 99→52 (47% 감소)
+  - Junction max_delta: F1 0.4265, Recall 90.6%
+  - 결합 분석 완료: Embedding 단독이 best
+  - 상세: `Phase3c-v2-키메라-탐지-개선계획.md`
 - **Phase 3d (DNABERT-S)** ⏳ 보류 중
 
 ## 현재 결과 요약 (베스트 버전)
@@ -58,15 +47,15 @@ SSH 단축: `ssh lab101` (Mac ~/.ssh/config 등록됨)
 > 방법론적으로 올바른 버전(샘플별 클러스터링) = v2, v3, v4, v2_1, v4_1.
 > v1/v1-1은 글로벌 클러스터링이라 방법론적으로 부적합 (논문에서 ablation으로만 사용).
 
-### 키메라 탐지 (현재)
-| | CheckM2 단독 | Evo2 perplexity (any flag) |
-|--|--|--|
-| Precision | 0.3333 | 0.2443 |
-| Recall | 0.0625 | **1.0000** |
-| F1 | 0.1053 | **0.3926** |
+### 키메라 탐지 (v2 개선 후)
+| | CheckM2 | Evo2 v1 (any flag) | **Evo2 v2 (Embedding C)** |
+|--|--|--|--|
+| Precision | 0.3333 | 0.2443 | **0.3418** |
+| Recall | 0.0625 | 1.0000 | **0.8438** |
+| F1 | 0.1053 | 0.3926 | **0.4865** |
 
-> ⚠️ Recall 100%이지만 131개 bin 전부 flagged → 사실상 무차별 판정.
-> Precision 개선이 핵심 과제 → `Phase3c-v2-키메라-탐지-개선계획.md` 참고.
+> Embedding Method C가 best — F1 +24%, FP 47% 감소.
+> CheckM2 못 잡는 chimera 25개 추가 탐지. 상세: `Phase3c-v2-키메라-탐지-개선계획.md`
 
 ## 주요 파일 경로 (PC101)
 

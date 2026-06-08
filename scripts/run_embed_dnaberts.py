@@ -58,7 +58,7 @@ def _embed_single(model, tokenizer, seq: str, device, max_tokens: int) -> np.nda
         outputs = model(**inputs)
 
     # last_hidden_state: [1, seq_len, 768]
-    hidden = outputs.last_hidden_state
+    hidden = outputs.last_hidden_state if hasattr(outputs, 'last_hidden_state') else outputs[0]
     # attention_mask으로 패딩 토큰 제외한 mean-pool
     mask = inputs["attention_mask"].unsqueeze(-1).float()  # [1, seq_len, 1]
     mean_emb = (hidden * mask).sum(dim=1) / mask.sum(dim=1)  # [1, 768]

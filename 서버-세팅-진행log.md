@@ -7,7 +7,7 @@ tags:
 created: 2026-03-14
 updated: 2026-03-19
 status: in-progress
-related-project: "[[03_Projects/Evo2-mmlong2-MAG-enhancement]]"
+related-project: "[[Evo2-mmlong2-MAG-enhancement]]"
 ---
 
 # 연구실 서버 세팅 & CAMI2 진행 로그
@@ -589,4 +589,4 @@ NAR 도전 가능
 ## 관련 노트
 
 - [[01_Research/Evo2/Step1-CAMI2-벤치마크-실행가이드]]
-- [[03_Projects/Evo2-mmlong2-MAG-enhancement]]
+- [[Evo2-mmlong2-MAG-enhancement]]
