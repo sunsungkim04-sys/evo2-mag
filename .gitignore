@@ -1,5 +1,11 @@
 *.pyc
 __pycache__/
+.pycache/
 .snakemake/
+snakemake/
+data/
+results/
 .DS_Store
 *.npz
+*.fastq.gz
+*.fq.gz
